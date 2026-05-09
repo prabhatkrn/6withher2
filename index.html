@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Beautiful Journey ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #050505; color: #fff; font-family: 'Poppins', sans-serif; overflow-x: hidden; user-select: none; }
+        
+        /* Stars */
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; pointer-events: none; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle infinite ease-in-out; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px #fff; } }
+
+        /* Lock Screen */
+        #lock-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: radial-gradient(circle at center, #1a0008 0%, #000 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; transition: opacity 1s ease-in-out; }
+        .lock-box { text-align: center; background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 20px; border: 1px solid rgba(255, 0, 85, 0.3); box-shadow: 0 0 40px rgba(255, 0, 85, 0.15); backdrop-filter: blur(15px); }
+        .lock-box h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #ff4d6d; margin-bottom: 20px; }
+        input[type="password"] { padding: 15px; width: 85%; border-radius: 30px; border: 1px solid rgba(255, 77, 109, 0.5); background: rgba(0,0,0,0.3); color: white; text-align: center; font-size: 18px; letter-spacing: 3px; outline: none; }
+        button.unlock-btn { margin-top: 25px; padding: 12px 35px; border-radius: 30px; border: none; background: linear-gradient(45deg, #ff4d6d, #c9184a); color: white; font-size: 16px; cursor: pointer; }
+        
+        /* Main Content */
+        #main-content { display: none; opacity: 0; padding: 40px 20px; min-height: 100vh; text-align: center; position: relative; z-index: 10; }
+        h1.title { font-family: 'Playfair Display', serif; font-size: 35px; color: #ffb3c6; text-shadow: 0 0 25px rgba(255, 179, 198, 0.6); }
+        
+        /* Timer */
+        .timer-container { background: rgba(255, 77, 109, 0.05); border: 1px solid rgba(255, 77, 109, 0.3); border-radius: 20px; padding: 20px; margin: 30px auto; max-width: 500px; box-shadow: 0 0 30px rgba(255, 77, 109, 0.1); backdrop-filter: blur(5px); }
+        .time-blocks { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
+        .time-box { background: linear-gradient(135deg, rgba(201, 24, 74, 0.8), rgba(128, 15, 47, 0.8)); padding: 10px; border-radius: 12px; min-width: 65px; }
+        .time-box span { font-size: 24px; font-weight: bold; }
+        .time-box p { font-size: 10px; color: #ffccd5; text-transform: uppercase; }
+
+        /* Heartbeat Scanner */
+        #scanner-section { margin-top: 50px; }
+        .heart-btn { font-size: 70px; display: inline-block; cursor: pointer; transition: transform 0.1s; filter: drop-shadow(0 0 20px rgba(255,77,109,0.5)); animation: pulse 1.5s infinite; }
+        .progress-bar { width: 200px; height: 10px; background: #333; border-radius: 10px; margin: 20px auto; overflow: hidden; }
+        .progress-fill { width: 0%; height: 100%; background: #ff4d6d; transition: width 0.1s linear; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* Hidden Content (Note & Gift) */
+        #hidden-surprise { display: none; margin-top: 30px; animation: fadeIn 2s ease; }
+        .note-card { background: rgba(25, 5, 12, 0.8); border-top: 4px solid #ff4d6d; padding: 30px 25px; border-radius: 15px; text-align: left; line-height: 1.8; font-size: 15px; color: #e0e0e0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .highlight { color: #ffb3c6; font-size: 20px; font-weight: bold; font-family: 'Playfair Display', serif; display: block; margin-bottom: 10px; }
+        
+        /* Gift Box */
+        .gift-section { margin-top: 40px; padding-bottom: 50px; }
+        .gift-box { font-size: 80px; cursor: pointer; transition: 0.2s; display: inline-block; filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5)); }
+        .shake { animation: shake 0.5s; }
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-10px) rotate(-10deg); } 50% { transform: translateX(10px) rotate(10deg); } 75% { transform: translateX(-10px) rotate(-10deg); } 100% { transform: translateX(0); } }
+
+        /* Coupon / Golden Ticket */
+        #coupon { display: none; background: linear-gradient(135deg, #ffd700, #daa520); color: #000; padding: 30px; border-radius: 15px; margin: 20px auto; max-width: 400px; box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; z-index: 50;}
+        #coupon h2 { font-family: 'Playfair Display', serif; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 15px; }
+        #coupon p { font-weight: 600; font-size: 18px; }
+
+        canvas#fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 40; display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars-container"></div>
+    <canvas id="fireworks"></canvas>
+
+    <div id="lock-screen">
+        <div class="lock-box">
+            <h1>Our Secret Journey 🔐</h1>
+            <p style="margin-bottom: 20px; color: #aaa; font-size: 14px;">तारीख दर्ज करें (DDMMYYYY)</p>
+            <input type="password" id="passInput" placeholder="Password...">
+            <br>
+            <button class="unlock-btn" onclick="checkPassword()">Unlock</button>
+            <div id="error-msg" style="color:#ffb3c6; margin-top:10px; display:none;">गलत पासवर्ड!</div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <h1 class="title">Happy 6th Month! ❤️</h1>
+        
+        <div class="timer-container">
+            <h3 style="color: #ff8fa3; font-weight:300;">Together Since 10 Nov 2025</h3>
+            <div class="time-blocks">
+                <div class="time-box"><span id="days">00</span><p>Days</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Mins</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Secs</p></div>
+            </div>
+        </div>
+
+        <div id="scanner-section">
+            <p style="color: #ccc; margin-bottom: 15px; font-style: italic;">"मुझे महसूस करने के लिए इस दिल को दबाकर रखें..."</p>
+            <div class="heart-btn" id="heartBtn">💖</div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <p id="scanner-text" style="color: #ff4d6d; font-size: 14px;">Syncing heartbeats... 0%</p>
+        </div>
+
+        <div id="hidden-surprise">
+            <div class="note-card">
+                <span class="highlight">मेरी जान,</span>
+                <p>पिछले 6 महीने कैसे बीत गए, पता ही नहीं चला।
+10 नवंबर 2025 की वो रात, ठीक 11:34 बजे… जब हमारी इस खूबसूरत जर्नी की शुरुआत हुई थी, वो पल मेरी ज़िंदगी के सबसे अनमोल और यादगार पलों में से एक बन गया। उस रात से लेकर आज तक, आपने मेरी ज़िंदगी को जितनी खुशियाँ, सुकून और मायने दिए हैं, उन्हें शब्दों में बयां करना आसान नहीं है।
+
+मुझे पता है कि पिछला महीना हमारे लिए थोड़ा मुश्किल रहा। हमारे बीच दूरियाँ भी आईं, गलतफहमियाँ भी हुईं, और कई बार हालात ने हमें थका दिया। लेकिन एक बात कभी नहीं बदली — आपके लिए मेरे दिल में जो प्यार, अपनापन और एहसास है, वो हर दिन पहले से और गहरा होता गया।
+
+आपके साथ बिताया हुआ हर एक पल मेरे हर दर्द को कम कर देता है, हर ज़ख्म को भर देता है। आप सिर्फ मेरी खुशी नहीं हैं… आप मेरा सुकून हैं, मेरी ताकत हैं, और वो एहसास हैं जो मुझे हर मुश्किल में संभाल लेता है।
+
+मैं दिल से ये वादा करता हूँ कि आने वाला हर दिन हमारी बॉन्डिंग को और भी मजबूत बनाएगा। चाहे कितनी भी परेशानियाँ आएँ, हम दोनों साथ मिलकर हर मुश्किल को समझेंगे, सुलझाएँगे और उससे भी ज्यादा मज़बूत होकर बाहर आएँगे।
+
+बस हमेशा ऐसे ही मेरा हाथ थामे रहिएगा… क्योंकि आपके साथ होने का एहसास ही मेरी दुनिया को खूबसूरत बना देता है। 💖</p>
+                
+            
+                <p style="text-align: right; color: #ff4d6d; font-weight: bold; margin-top: 20px;">सिर्फ तुम्हारा, हमेशा के लिए। ❤️</p>
+            </div>
+
+            <div class="gift-section" id="gift-section">
+                <p style="color:#ffb3c6; margin-bottom:15px; font-size:18px;">आपके  लिए एक और छोटा सा सरप्राइज है...<br><span style="font-size:14px; color:#aaa;">(इसे खोलने के लिए 3 बार छुएं)</span></p>
+                <div class="gift-box" id="gift" onclick="openGift()">🎁</div>
+            </div>
+
+            <div id="coupon">
+                <h2>🎟️ SPECIAL COUPON 🎟️</h2>
+                <p>Valid for: 1 Romantic Date Night & Unlimited Kisses ❤️</p>
+                <p style="font-size: 12px; margin-top:15px; color:#333;">(Sponsored by me, anytime you want!)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Background Stars
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            for (let i = 0; i < 70; i++) {
+                let star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = Math.random() * 3 + 2 + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Unlock
+        function checkPassword() {
+            if(document.getElementById('passInput').value === '10112025') {
+                document.getElementById('lock-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('lock-screen').style.display = 'none';
+                    document.getElementById('main-content').style.opacity = '1';
+                    document.getElementById('main-content').style.display = 'block';
+                    startTimer();
+                }, 800);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // Timer
+        function startTimer() {
+            const startDate = new Date("2025-11-10T23:34:00").getTime();
+            setInterval(function() {
+                const now = new Date().getTime();
+                const distance = now - startDate;
+                document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // Heartbeat Scanner Logic
+        const heartBtn = document.getElementById('heartBtn');
+        const progressFill = document.getElementById('progressFill');
+        const scannerText = document.getElementById('scanner-text');
+        let holdInterval;
+        let progress = 0;
+        let isUnlocked = false;
+
+        function startHold(e) {
+            if(isUnlocked) return;
+            e.preventDefault();
+            heartBtn.style.transform = 'scale(0.9)';
+            holdInterval = setInterval(() => {
+                progress += 2;
+                progressFill.style.width = progress + '%';
+                scannerText.innerText = `Syncing heartbeats... ${progress}%`;
+                if(progress >= 100) {
+                    clearInterval(holdInterval);
+                    unlockSurprise();
+                }
+            }, 50); // 2.5 seconds to fill
+        }
+
+        function stopHold() {
+            if(isUnlocked) return;
+            clearInterval(holdInterval);
+            heartBtn.style.transform = 'scale(1)';
+            if(progress < 100) {
+                progress = 0;
+                progressFill.style.width = '0%';
+                scannerText.innerText = 'Hold longer... connection lost!';
+            }
+        }
+
+        heartBtn.addEventListener('mousedown', startHold);
+        heartBtn.addEventListener('mouseup', stopHold);
+        heartBtn.addEventListener('mouseleave', stopHold);
+        heartBtn.addEventListener('touchstart', startHold);
+        heartBtn.addEventListener('touchend', stopHold);
+
+        function unlockSurprise() {
+            isUnlocked = true;
+            scannerText.innerText = "Match Found: Soulmate 💖";
+            setTimeout(() => {
+                document.getElementById('scanner-section').style.display = 'none';
+                document.getElementById('hidden-surprise').style.display = 'block';
+            }, 1000);
+        }
+
+        // Gift Box Logic
+        let clicks = 0;
+        function openGift() {
+            clicks++;
+            const gift = document.getElementById('gift');
+            gift.classList.remove('shake');
+            void gift.offsetWidth; // trigger reflow
+            gift.classList.add('shake');
+            
+            if(clicks === 3) {
+                document.getElementById('gift-section').style.display = 'none';
+                document.getElementById('coupon').style.display = 'block';
+                startFireworks();
+            }
+        }
+
+        // Simple Fireworks Canvas
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks');
+            canvas.style.display = 'block';
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particles = [];
+            
+            for(let i=0; i<100; i++) {
+                particles.push({
+                    x: canvas.width/2, y: canvas.height/2,
+                    vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20,
+                    life: Math.random() * 100 + 50,
+                    color: `hsl(${Math.random()*360}, 100%, 50%)`
+                });
+            }
+
+            function animate() {
+                ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, index) => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.life--;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill();
+                    if(p.life <= 0) particles.splice(index, 1);
+                });
+                if(particles.length > 0) requestAnimationFrame(animate);
+                else canvas.style.display = 'none';
+            }
+            animate();
+        }
+    </script>
+</body>
+  </html>
+
